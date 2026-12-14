@@ -10,56 +10,56 @@
       "ok": true,
       "items": 3,
       "attempts": 1,
-      "elapsed_ms": 1265
+      "elapsed_ms": 1510
     },
     "baidu": {
       "ok": true,
       "items": 3,
       "attempts": 1,
-      "elapsed_ms": 5097
+      "elapsed_ms": 1717
     },
     "toutiao": {
       "ok": true,
       "items": 3,
       "attempts": 1,
-      "elapsed_ms": 1046
+      "elapsed_ms": 947
     },
     "bilibili": {
       "ok": true,
       "items": 3,
       "attempts": 1,
-      "elapsed_ms": 907
+      "elapsed_ms": 519
     },
     "sspai": {
       "ok": true,
       "items": 3,
       "attempts": 1,
-      "elapsed_ms": 2387
+      "elapsed_ms": 1443
     },
     "wallstreetcn": {
       "ok": true,
       "items": 3,
       "attempts": 1,
-      "elapsed_ms": 2469
+      "elapsed_ms": 2645
     },
     "v2ex": {
       "ok": true,
       "items": 3,
       "attempts": 1,
-      "elapsed_ms": 165
+      "elapsed_ms": 186
     },
     "hackernews": {
       "ok": true,
       "items": 3,
       "attempts": 1,
-      "elapsed_ms": 330
+      "elapsed_ms": 370
     },
     "github": {
       "ok": true,
       "items": 3,
       "attempts": 1,
-      "elapsed_ms": 1361
+      "elapsed_ms": 1809
     }
   },
-  "checked_at": "2026-12-13T15:12:01Z"
+  "checked_at": "2026-12-14T16:33:08Z"
 }
