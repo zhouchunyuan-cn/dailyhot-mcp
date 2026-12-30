@@ -74,6 +74,23 @@ class TestParsers:
         items = SOURCES["v2ex"].parse([{"url": "https://x"}, {"title": "正常", "url": "https://y"}])
         assert len(items) == 1 and items[0].title == "正常"
 
+    def test_whitespace_title_skipped_and_zero_score_kept(self):
+        """纯空白标题是坏条目应跳过（不占名次）；0 分/0 回复是真值不应丢"""
+        items = SOURCES["v2ex"].parse(
+            [
+                {"title": "   ", "url": "https://x", "replies": 9},
+                {"title": "正常", "url": "https://y", "replies": 0},
+            ]
+        )
+        assert [(i.rank, i.title, i.score) for i in items] == [(1, "正常", "0 回复")]
+        hn = SOURCES["hackernews"].parse({"hits": [{"title": "a", "points": 0, "objectID": "1"}]})
+        assert hn[0].score == "0 分"
+        # 非字符串标题跳过、非字符串 url 置空、空字符串分数仍为 None
+        odd = SOURCES["v2ex"].parse(
+            [{"title": 123, "url": "https://x"}, {"title": "b", "url": 42, "replies": ""}]
+        )
+        assert [(i.title, i.url, i.score) for i in odd] == [("b", "", None)]
+
     def test_zhihu_url_rewritten_to_www(self):
         items = SOURCES["zhihu"].parse(_load("zhihu"))
         assert all("api.zhihu.com" not in i.url for i in items)

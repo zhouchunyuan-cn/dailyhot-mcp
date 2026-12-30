@@ -41,13 +41,14 @@ def _items(
     result: list[HotItem] = []
     for item in raw_items:
         text = title(item)
-        if not text:
+        if not isinstance(text, str) or not text.strip():
             continue
+        raw_url = url(item) if url else ""
         result.append(
             HotItem(
                 rank=len(result) + 1,
                 title=text.strip(),
-                url=(url(item) or "").strip() if url else "",
+                url=raw_url.strip() if isinstance(raw_url, str) else "",
                 score=score(item) if score else None,
             )
         )
@@ -82,7 +83,7 @@ def parse_baidu(d: dict) -> list[HotItem]:
         entries,
         title=lambda x: x.get("word"),
         url=lambda x: x.get("url"),
-        score=lambda x: str(x.get("hotScore")) if x.get("hotScore") else None,
+        score=lambda x: str(x.get("hotScore")) if x.get("hotScore") not in (None, "") else None,
     )
 
 
@@ -93,7 +94,7 @@ def parse_toutiao(d: dict) -> list[HotItem]:
         entries,
         title=lambda x: x.get("Title"),
         url=lambda x: x.get("Url"),
-        score=lambda x: f"{x.get('HotValue')} 热度" if x.get("HotValue") else None,
+        score=lambda x: f"{x.get('HotValue')} 热度" if x.get("HotValue") not in (None, "") else None,
     )
 
 
@@ -113,7 +114,7 @@ def parse_sspai(d: dict) -> list[HotItem]:
         d.get("data") or [],
         title=lambda x: x.get("title"),
         url=lambda x: f"https://sspai.com/post/{x['id']}" if x.get("id") else "",
-        score=lambda x: f"{x.get('like_count', 0)} 赞" if x.get("like_count") else None,
+        score=lambda x: f"{x.get('like_count', 0)} 赞" if x.get("like_count") not in (None, "") else None,
     )
 
 
@@ -132,7 +133,7 @@ def parse_v2ex(items: list) -> list[HotItem]:
         items,
         title=lambda x: x.get("title"),
         url=lambda x: x.get("url"),
-        score=lambda x: f"{x.get('replies', 0)} 回复" if x.get("replies") else None,
+        score=lambda x: f"{x.get('replies', 0)} 回复" if x.get("replies") not in (None, "") else None,
     )
 
 
@@ -142,7 +143,7 @@ def parse_hackernews(d: dict) -> list[HotItem]:
         d.get("hits") or [],
         title=lambda x: x.get("title") or x.get("story_title"),
         url=lambda x: x.get("url") or f"https://news.ycombinator.com/item?id={x.get('objectID')}",
-        score=lambda x: f"{x.get('points', 0)} 分" if x.get("points") else None,
+        score=lambda x: f"{x.get('points', 0)} 分" if x.get("points") not in (None, "") else None,
     )
 
 
